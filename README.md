@@ -2,6 +2,8 @@
 
 Modern, queue-based, fully customizable toast notification system for **React.js**, **Next.js**, and **Electron.js**.
 
+![@kherajsuthar/dynamic-toast Preview](./assets/preview.jpg)
+
 ## Installation
 
 ```bash
