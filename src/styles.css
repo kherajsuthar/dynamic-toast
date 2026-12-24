@@ -1,0 +1,292 @@
+/* @kherajsuthar/dynamic-toast - Modern queue-based toast notifications */
+:root {
+  --zt-surface: var(--zc-surface, #ffffff);
+  --zt-surface-muted: var(--zc-surface-muted, #f1f5f9);
+  --zt-fg: var(--zc-fg, #0f172a);
+  --zt-fg-muted: var(--zc-fg-muted, #475569);
+  --zt-border: var(--zc-border, #e2e8f0);
+  --zt-primary: var(--zc-primary, #4f46e5);
+  --zt-primary-soft: var(--zc-primary-soft, #eef2ff);
+  --zt-success: var(--zc-success, #10b981);
+  --zt-warning: var(--zc-warning, #f59e0b);
+  --zt-danger: var(--zc-danger, #ef4444);
+  --zt-info: var(--zc-info, #0ea5e9);
+}
+
+.zt-portal-root {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+}
+
+.zt-viewport {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+  z-index: 99999;
+}
+
+/* 7 Positions */
+.zt-pos-top-left {
+  top: 16px;
+  left: 16px;
+  align-items: flex-start;
+}
+
+.zt-pos-top-center {
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+
+.zt-pos-top-right {
+  top: 16px;
+  right: 16px;
+  align-items: flex-end;
+}
+
+.zt-pos-center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+}
+
+.zt-pos-bottom-left {
+  bottom: 16px;
+  left: 16px;
+  align-items: flex-start;
+}
+
+.zt-pos-bottom-center {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+
+.zt-pos-bottom-right {
+  bottom: 16px;
+  right: 16px;
+  align-items: flex-end;
+}
+
+/* Toast Card */
+.zt-toast {
+  position: relative;
+  pointer-events: auto;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--zt-surface);
+  color: var(--zt-fg);
+  border: 1px solid var(--zt-border);
+  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.18), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.zt-custom-wrap {
+  pointer-events: auto;
+  width: 100%;
+}
+
+.zt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  background: var(--zt-surface-muted);
+  color: var(--zt-primary);
+}
+
+.zt-variant-success .zt-icon {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--zt-success);
+}
+
+.zt-variant-error .zt-icon {
+  background: rgba(239, 68, 68, 0.14);
+  color: var(--zt-danger);
+}
+
+.zt-variant-warning .zt-icon {
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--zt-warning);
+}
+
+.zt-variant-info .zt-icon {
+  background: rgba(14, 165, 233, 0.14);
+  color: var(--zt-info);
+}
+
+.zt-variant-loading .zt-icon {
+  background: var(--zt-primary-soft);
+  color: var(--zt-primary);
+}
+
+.zt-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.zt-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--zt-fg);
+}
+
+.zt-description {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--zt-fg-muted);
+}
+
+.zt-action-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 7px;
+  border: 1px solid var(--zt-border);
+  background: var(--zt-surface-muted);
+  color: var(--zt-fg);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.zt-action-btn:hover {
+  background: var(--zt-primary-soft);
+  color: var(--zt-primary);
+}
+
+.zt-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--zt-fg-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.zt-close-btn:hover {
+  background: var(--zt-surface-muted);
+  color: var(--zt-fg);
+}
+
+/* Progress Bar */
+.zt-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--zt-primary);
+  transform-origin: left center;
+  animation: zt-progress-shrink linear forwards;
+}
+
+.zt-variant-success .zt-progress { background: var(--zt-success); }
+.zt-variant-error .zt-progress { background: var(--zt-danger); }
+.zt-variant-warning .zt-progress { background: var(--zt-warning); }
+.zt-variant-info .zt-progress { background: var(--zt-info); }
+
+@keyframes zt-progress-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.zt-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: zt-spin 0.65s linear infinite;
+}
+
+@keyframes zt-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animations: slide, fade, scale, bounce */
+.zt-anim-slide {
+  animation: zt-slide-in 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.zt-anim-slide.zt-closing {
+  animation: zt-slide-out 180ms ease forwards;
+}
+
+.zt-anim-fade {
+  animation: zt-fade-in 200ms ease forwards;
+}
+.zt-anim-fade.zt-closing {
+  animation: zt-fade-out 180ms ease forwards;
+}
+
+.zt-anim-scale {
+  animation: zt-scale-in 210ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.zt-anim-scale.zt-closing {
+  animation: zt-scale-out 180ms ease forwards;
+}
+
+.zt-anim-bounce {
+  animation: zt-bounce-in 340ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.zt-anim-bounce.zt-closing {
+  animation: zt-scale-out 180ms ease forwards;
+}
+
+@keyframes zt-slide-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes zt-slide-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-10px) scale(0.96); }
+}
+
+@keyframes zt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes zt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes zt-scale-in {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes zt-scale-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes zt-bounce-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
