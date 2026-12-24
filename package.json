@@ -1,6 +1,6 @@
 {
   "name": "@kherajsuthar/dynamic-toast",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "author": "Kheraj Suthar",
   "description": "Modern, queue-based, fully customizable toast notification system with 7 positions, animations, and imperative/hook APIs for React, Next.js, and Electron",
