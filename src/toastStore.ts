@@ -4,11 +4,13 @@ import type {
   ToastItem,
   ToastOptions,
   ToastPosition,
+  ToastShadow,
 } from "./types";
 
 export interface ToastStoreDefaults {
   position: ToastPosition;
   animation: ToastAnimation;
+  shadow: ToastShadow | string;
   duration: number;
   autoClose: boolean;
   showCloseButton: boolean;
@@ -24,6 +26,7 @@ export interface ToastStoreSnapshot {
 let defaults: ToastStoreDefaults = {
   position: "bottom-right",
   animation: "slide",
+  shadow: "lg",
   duration: 4000,
   autoClose: true,
   showCloseButton: true,
@@ -97,6 +100,7 @@ export function showToast(options: ToastOptions): string {
     variant,
     position,
     animation: options.animation ?? defaults.animation,
+    shadow: options.shadow ?? defaults.shadow,
     autoClose:
       options.autoClose !== undefined
         ? options.autoClose
@@ -140,6 +144,7 @@ export function updateToast(id: string, options: Partial<ToastOptions>): void {
           variant: options.variant ?? t.variant,
           position: options.position ?? t.position,
           animation: options.animation ?? t.animation,
+          shadow: options.shadow ?? t.shadow,
           autoClose: options.autoClose ?? t.autoClose,
           duration: options.duration ?? t.duration,
           showCloseButton: options.showCloseButton ?? t.showCloseButton,

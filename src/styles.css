@@ -11,6 +11,7 @@
   --zt-warning: var(--zc-warning, #f59e0b);
   --zt-danger: var(--zc-danger, #ef4444);
   --zt-info: var(--zc-info, #0ea5e9);
+  --zt-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.18), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
 }
 
 .zt-portal-root {
@@ -88,9 +89,19 @@
   background: var(--zt-surface);
   color: var(--zt-fg);
   border: 1px solid var(--zt-border);
-  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.18), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--zt-shadow);
   overflow: hidden;
   box-sizing: border-box;
+}
+
+.zt-shadow-none { box-shadow: none; }
+.zt-shadow-sm { box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.1); }
+.zt-shadow-md { box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06); }
+.zt-shadow-lg { box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.18), 0 4px 12px -4px rgba(0, 0, 0, 0.08); }
+.zt-shadow-xl { box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.28), 0 8px 20px -6px rgba(0, 0, 0, 0.12); }
+
+.zt-toast-centered {
+  align-items: center;
 }
 
 .zt-custom-wrap {
@@ -131,8 +142,8 @@
 }
 
 .zt-variant-loading .zt-icon {
-  background: var(--zt-primary-soft);
-  color: var(--zt-primary);
+  background: var(--zt-surface-muted);
+  color: var(--zt-fg);
 }
 
 .zt-content {
@@ -150,15 +161,26 @@
   color: var(--zt-fg);
 }
 
+.zt-variant-success .zt-title { color: var(--zt-success); }
+.zt-variant-error .zt-title { color: var(--zt-danger); }
+.zt-variant-warning .zt-title { color: var(--zt-warning); }
+.zt-variant-info .zt-title { color: var(--zt-info); }
+.zt-variant-loading .zt-title { color: var(--zt-fg); }
+
 .zt-description {
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--zt-fg-muted);
 }
 
-.zt-action-btn {
-  align-self: flex-start;
+.zt-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: 6px;
+}
+
+.zt-action-btn {
   padding: 4px 10px;
   font-size: 11.5px;
   font-weight: 600;
@@ -167,12 +189,29 @@
   background: var(--zt-surface-muted);
   color: var(--zt-fg);
   cursor: pointer;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .zt-action-btn:hover {
   background: var(--zt-primary-soft);
   color: var(--zt-primary);
+}
+
+.zt-action-btn-primary {
+  background: var(--zt-primary);
+  border-color: var(--zt-primary);
+  color: #ffffff;
+}
+
+.zt-action-btn-primary:hover {
+  filter: brightness(0.92);
+  color: #ffffff;
+}
+
+.zt-action-btn-danger {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--zt-danger);
 }
 
 .zt-close-btn {
@@ -200,11 +239,22 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
   height: 3px;
   background: var(--zt-primary);
   transform-origin: left center;
   animation: zt-progress-shrink linear forwards;
+}
+
+.zt-progress-bottom {
+  bottom: 0;
+}
+
+.zt-progress-top {
+  top: 0;
+}
+
+.zt-progress-manual {
+  transition: transform 200ms ease;
 }
 
 .zt-variant-success .zt-progress { background: var(--zt-success); }

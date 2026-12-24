@@ -92,14 +92,33 @@ export function ToastItemView({ item, onDismiss }: ToastItemViewProps) {
     );
   }
 
+  const actionList = item.actions ?? (item.action ? [item.action] : []);
+  const progressPos = item.progressPosition ?? "bottom";
+  const hasManualProgress = typeof item.progress === "number";
+  const showBar =
+    item.showProgress && (hasManualProgress || item.autoClose);
+
+  const isSingleLine = !item.description && actionList.length === 0;
+  const isPresetShadow =
+    item.shadow === "none" ||
+    item.shadow === "sm" ||
+    item.shadow === "md" ||
+    item.shadow === "lg" ||
+    item.shadow === "xl";
+
   return (
     <div
       role="status"
       aria-live="polite"
       className={`zt-toast zt-variant-${item.variant} zt-anim-${item.animation} ${
+        isPresetShadow ? `zt-shadow-${item.shadow}` : ""
+      } ${isSingleLine ? "zt-toast-centered" : ""} ${
         item.closing ? "zt-closing" : ""
       } ${item.className ?? ""}`}
-      style={item.style}
+      style={{
+        ...(!isPresetShadow && item.shadow ? { boxShadow: item.shadow } : {}),
+        ...item.style,
+      }}
       onMouseEnter={() => item.pauseOnHover && setPaused(true)}
       onMouseLeave={() => item.pauseOnHover && setPaused(false)}
     >
@@ -114,17 +133,26 @@ export function ToastItemView({ item, onDismiss }: ToastItemViewProps) {
         {item.description && (
           <div className="zt-description">{item.description}</div>
         )}
-        {item.action && (
-          <button
-            type="button"
-            className="zt-action-btn"
-            onClick={() => {
-              item.action?.onClick();
-              onDismiss(item.id);
-            }}
-          >
-            {item.action.label}
-          </button>
+        {actionList.length > 0 && (
+          <div className="zt-actions-row">
+            {actionList.map((act, idx) => (
+              <button
+                key={`${act.label}-${idx}`}
+                type="button"
+                className={`zt-action-btn ${
+                  act.variant ? `zt-action-btn-${act.variant}` : ""
+                }`}
+                onClick={() => {
+                  act.onClick();
+                  if (act.closeOnClick !== false) {
+                    onDismiss(item.id);
+                  }
+                }}
+              >
+                {act.label}
+              </button>
+            ))}
+          </div>
         )}
       </div>
 
@@ -141,12 +169,23 @@ export function ToastItemView({ item, onDismiss }: ToastItemViewProps) {
         </button>
       )}
 
-      {item.autoClose && item.showProgress && (
+      {showBar && (
         <div
-          className="zt-progress"
+          className={`zt-progress zt-progress-${progressPos} ${
+            hasManualProgress ? "zt-progress-manual" : ""
+          }`}
           style={{
-            animationDuration: `${item.duration}ms`,
-            animationPlayState: paused ? "paused" : "running",
+            height: item.progressHeight ? `${item.progressHeight}px` : undefined,
+            backgroundColor: item.progressColor,
+            ...(hasManualProgress
+              ? {
+                  transform: `scaleX(${Math.max(0, Math.min(100, item.progress!)) / 100})`,
+                  animation: "none",
+                }
+              : {
+                  animationDuration: `${item.duration}ms`,
+                  animationPlayState: paused ? "paused" : "running",
+                }),
           }}
         />
       )}

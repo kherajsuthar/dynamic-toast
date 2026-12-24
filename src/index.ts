@@ -16,5 +16,6 @@ export type {
   ToastOptions,
   ToastPosition,
   ToastProviderProps,
+  ToastShadow,
   ToastVariant,
 } from "./types";

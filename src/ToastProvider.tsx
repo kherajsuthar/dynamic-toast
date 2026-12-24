@@ -38,10 +38,15 @@ const POSITIONS: ToastPosition[] = [
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 
+const emptySubscribe = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
+
 export function ToastProvider({
   children,
   defaultPosition = "bottom-right",
   defaultAnimation = "slide",
+  defaultShadow = "lg",
   defaultDuration = 4000,
   defaultAutoClose = true,
   defaultShowCloseButton = true,
@@ -53,6 +58,7 @@ export function ToastProvider({
     configureToastDefaults({
       position: defaultPosition,
       animation: defaultAnimation,
+      shadow: defaultShadow,
       duration: defaultDuration,
       autoClose: defaultAutoClose,
       showCloseButton: defaultShowCloseButton,
@@ -62,6 +68,7 @@ export function ToastProvider({
   }, [
     defaultPosition,
     defaultAnimation,
+    defaultShadow,
     defaultDuration,
     defaultAutoClose,
     defaultShowCloseButton,
@@ -92,7 +99,11 @@ export function ToastProvider({
     [snap.toasts, snap.queue]
   );
 
-  const isClient = typeof document !== "undefined";
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    getClientMounted,
+    getServerMounted
+  );
 
   return (
     <ToastContext.Provider value={contextValue}>

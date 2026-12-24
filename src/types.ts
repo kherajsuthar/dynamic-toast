@@ -19,9 +19,13 @@ export type ToastVariant =
 
 export type ToastAnimation = "slide" | "fade" | "scale" | "bounce";
 
+export type ToastShadow = "none" | "sm" | "md" | "lg" | "xl";
+
 export interface ToastAction {
   label: string;
   onClick: () => void;
+  variant?: "default" | "primary" | "danger";
+  closeOnClick?: boolean;
 }
 
 export interface ToastOptions {
@@ -31,13 +35,25 @@ export interface ToastOptions {
   variant?: ToastVariant;
   position?: ToastPosition;
   animation?: ToastAnimation;
+  /** Shadow preset ('none' | 'sm' | 'md' | 'lg' | 'xl') or custom CSS box-shadow */
+  shadow?: ToastShadow | string;
   autoClose?: boolean;
   duration?: number;
   pauseOnHover?: boolean;
   showCloseButton?: boolean;
   showProgress?: boolean;
+  /** Manual progress percentage (0..100) for controlled/upload toasts */
+  progress?: number;
+  /** Position of the progress bar @default 'bottom' */
+  progressPosition?: "bottom" | "top";
+  /** Custom progress bar color */
+  progressColor?: string;
+  /** Progress bar height in px @default 3 */
+  progressHeight?: number;
   icon?: ReactNode | null;
   action?: ToastAction;
+  /** Multiple dynamic action buttons */
+  actions?: ToastAction[];
   className?: string;
   style?: CSSProperties;
   render?: (toast: ToastItem, dismiss: () => void) => ReactNode;
@@ -49,6 +65,7 @@ export interface ToastItem extends Omit<ToastOptions, "id"> {
   variant: ToastVariant;
   position: ToastPosition;
   animation: ToastAnimation;
+  shadow: ToastShadow | string;
   autoClose: boolean;
   duration: number;
   pauseOnHover: boolean;
@@ -62,6 +79,7 @@ export interface ToastProviderProps {
   children: ReactNode;
   defaultPosition?: ToastPosition;
   defaultAnimation?: ToastAnimation;
+  defaultShadow?: ToastShadow | string;
   defaultDuration?: number;
   defaultAutoClose?: boolean;
   defaultShowCloseButton?: boolean;
